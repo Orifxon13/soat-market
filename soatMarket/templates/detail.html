@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ watch.name }}</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+}
+
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    background:#1e293b;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.image img{
+    width:100%;
+    height:450px;
+    object-fit:contain;
+    background:#0b1120;
+}
+
+.content{
+    padding:25px;
+}
+
+.content h1{
+    margin:0;
+    font-size:35px;
+}
+
+.brand{
+    margin-top:10px;
+    color:#cbd5e1;
+}
+
+.price{
+    margin-top:15px;
+    font-size:30px;
+    color:#22c55e;
+    font-weight:bold;
+}
+
+.desc{
+    margin-top:20px;
+    line-height:1.8;
+    color:#e2e8f0;
+}
+
+.likes{
+    margin-top:15px;
+    color:#fb7185;
+}
+
+.buttons{
+    margin-top:25px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:10px 15px;
+    border-radius:8px;
+    text-decoration:none;
+    color:white;
+}
+
+.back{
+    background:#ef4444;
+}
+
+.cart{
+    background:#3b82f6;
+}
+
+.buy{
+    background:#22c55e;
+}
+
+.like{
+    background:#f43f5e;
+}
+
+/* COMMENTS */
+.comments{
+    margin-top:40px;
+}
+
+.comments input,
+.comments textarea{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background:#0f172a;
+    color:white;
+}
+
+.comments button{
+    margin-top:12px;
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    background:#22c55e;
+    color:white;
+    cursor:pointer;
+}
+
+.comment-box{
+    background:#0f172a;
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+/* PAYMENT */
+.payment{
+    margin-top:30px;
+}
+
+.payment a{
+    display:inline-block;
+    margin-top:10px;
+    margin-right:10px;
+    padding:12px 18px;
+    border-radius:8px;
+    text-decoration:none;
+    color:white;
+}
+
+.payme{
+    background:#6d28d9;
+}
+
+.click{
+    background:#16a34a;
+}
+
+/* MOBILE */
+@media(max-width:700px){
+
+    .image img{
+        height:300px;
+    }
+
+    .content h1{
+        font-size:28px;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="image">
+<img src="{{ watch.image.url }}">
+</div>
+
+<div class="content">
+
+<h1>{{ watch.name }}</h1>
+
+<p class="brand">
+🏷 Brand: {{ watch.brand }}
+</p>
+
+<p class="price">
+{{ watch.price }} so‘m
+</p>
+
+<p class="likes">
+❤️ {{ likes_count }} likes
+</p>
+
+<div class="desc">
+{{ watch.description }}
+</div>
+
+<!-- BUTTONS -->
+<div class="buttons">
+
+<a href="{% url 'home' %}" class="btn back">
+⬅ Orqaga
+</a>
+
+<a href="{% url 'add_to_cart' watch.id %}" class="btn cart">
+🛒 Savatga qo‘shish
+</a>
+
+<a href="{% url 'checkout' watch.id %}" class="btn buy">
+💳 Buyurtma
+</a>
+
+{% if user.is_authenticated %}
+
+<a href="{% url 'like' watch.id %}" class="btn like">
+
+{% if user_liked %}
+💔 Unlike
+{% else %}
+❤️ Like
+{% endif %}
+
+</a>
+
+{% else %}
+
+<a href="{% url 'login' %}" class="btn like">
+🔐 Login
+</a>
+
+{% endif %}
+
+</div>
+
+<!-- PAYMENT -->
+<div class="payment">
+
+<h2>💳 Online to‘lov</h2>
+
+<a href="#" class="payme">
+Payme
+</a>
+
+<a href="#" class="click">
+Click
+</a>
+
+</div>
+
+<!-- COMMENTS -->
+<div class="comments">
+
+<h2>💬 Kommentlar</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+type="text"
+name="name"
+placeholder="Ismingiz"
+required>
+
+<textarea
+name="text"
+placeholder="Komment yozing..."
+required></textarea>
+
+<button type="submit">
+Yuborish
+</button>
+
+</form>
+
+{% for c in comments %}
+
+<div class="comment-box">
+
+<h4>{{ c.name }}</h4>
+
+<p>{{ c.text }}</p>
+
+<small>{{ c.created }}</small>
+
+</div>
+
+{% empty %}
+
+<p>Komment yo‘q</p>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

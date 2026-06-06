@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    background:#1e293b;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+/* IMAGE */
+.image img{
+    width:100%;
+    height:400px;
+    object-fit:contain;
+    background:#0b1120;
+}
+
+/* CONTENT */
+.content{
+    padding:25px;
+}
+
+.content h1{
+    margin:0;
+    font-size:35px;
+}
+
+.brand{
+    margin-top:10px;
+    color:#cbd5e1;
+}
+
+.price{
+    margin-top:15px;
+    font-size:30px;
+    color:#22c55e;
+    font-weight:bold;
+}
+
+.desc{
+    margin-top:20px;
+    line-height:1.8;
+    color:#e2e8f0;
+}
+
+/* FORM */
+.form-box{
+    margin-top:35px;
+    background:#0f172a;
+    padding:20px;
+    border-radius:12px;
+}
+
+.form-box h2{
+    margin-top:0;
+}
+
+.form-box input,
+.form-box textarea{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border:none;
+    border-radius:8px;
+    background:#1e293b;
+    color:white;
+    box-sizing:border-box;
+}
+
+.form-box textarea{
+    height:120px;
+    resize:none;
+}
+
+.form-box button{
+    margin-top:15px;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#22c55e;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.form-box button:hover{
+    background:#16a34a;
+}
+
+/* PAYMENT */
+.payment{
+    margin-top:30px;
+}
+
+.payment h2{
+    margin-bottom:15px;
+}
+
+.pay-btn{
+    display:inline-block;
+    margin-right:10px;
+    margin-top:10px;
+    padding:12px 18px;
+    border-radius:8px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+}
+
+.payme{
+    background:#6d28d9;
+}
+
+.click{
+    background:#16a34a;
+}
+
+/* BACK */
+.back{
+    display:inline-block;
+    margin-top:25px;
+    padding:10px 15px;
+    border-radius:8px;
+    text-decoration:none;
+    color:white;
+    background:#ef4444;
+}
+
+/* MOBILE */
+@media(max-width:700px){
+
+    .container{
+        width:95%;
+    }
+
+    .image img{
+        height:250px;
+    }
+
+    .content h1{
+        font-size:28px;
+    }
+
+    .pay-btn{
+        display:block;
+        margin-right:0;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- IMAGE -->
+<div class="image">
+
+<img src="{{ watch.image.url }}" alt="{{ watch.name }}">
+
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<h1>{{ watch.name }}</h1>
+
+<p class="brand">
+🏷 Brand: {{ watch.brand }}
+</p>
+
+<p class="price">
+{{ watch.price }} so‘m
+</p>
+
+<div class="desc">
+{{ watch.description }}
+</div>
+
+<!-- ORDER FORM -->
+<div class="form-box">
+
+<h2>📦 Buyurtma berish</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+type="text"
+name="fullname"
+placeholder="Ism familiya"
+required>
+
+<input
+type="tel"
+name="phone"
+placeholder="+998 90 123 45 67"
+required>
+
+<textarea
+name="address"
+placeholder="Manzil"
+required></textarea>
+
+<button type="submit">
+✅ Buyurtma berish
+</button>
+
+</form>
+
+</div>
+
+<!-- PAYMENT -->
+<div class="payment">
+
+<h2>💳 Online to‘lov</h2>
+
+<a href="#" class="pay-btn payme">
+💜 Payme
+</a>
+
+<a href="#" class="pay-btn click">
+💚 Click
+</a>
+
+</div>
+
+<!-- BACK -->
+<a href="{% url 'detail' watch.id %}" class="back">
+⬅ Orqaga
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
